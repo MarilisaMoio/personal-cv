@@ -5,7 +5,7 @@ export const stack: string[] = [
     "bootstrap.png",
     "tailwind.png",
     "js.png",
-    "typescript.png",
+    //"typescript.png",
     //"vue.png",
     "react.png",
     "php.png",
