@@ -7,8 +7,9 @@ const LanguageSwitch: React.FC = () => {
     const { lang, setLang } = useLanguage()
 
     return (
-        <div className='m-auto max-w-[22cm] flex justify-end pt-4 print:hidden'>
-            <div role='group' aria-label='Language' className='inline-flex rounded-full border border-lime-400 bg-stone-50 p-0.5 text-sm shadow-sm'>
+        // mobile: floating bottom-right, always reachable while scrolling; md+: inline above the page
+        <div className='fixed bottom-4 right-4 z-10 md:static md:m-auto md:max-w-[22cm] md:flex md:justify-end md:pt-4 print:hidden'>
+            <div role='group' aria-label='Language' className='inline-flex rounded-full border border-lime-400 bg-stone-50 p-0.5 text-sm shadow-md md:shadow-sm'>
                 {languages.map((l) => (
                     <button
                         key={l}

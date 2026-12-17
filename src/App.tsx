@@ -29,7 +29,7 @@ const App = () => {
   const { t } = useLanguage()
 
   return (
-    <div className="h-screen overflow-auto print:h-auto print:overflow-visible">
+    <div className="h-screen overflow-auto pb-14 md:pb-0 print:pb-0 print:h-auto print:overflow-visible">
       <LanguageSwitch />
       <Page>
         <Header />
