@@ -20,13 +20,17 @@ import Footer from "@/components/Footer"
 import { stack, hobbies } from "@/content.ts"
 import Contributes from "@/components/Contributes"
 import Page from "@/components/Page"
+import LanguageSwitch from "@/components/LanguageSwitch"
+import { useLanguage } from "@/language"
 
 
 
 const App = () => {
+  const { t } = useLanguage()
 
   return (
     <div className="h-screen overflow-auto print:h-auto print:overflow-visible">
+      <LanguageSwitch />
       <Page>
         <Header />
         <Main>
@@ -37,21 +41,21 @@ const App = () => {
             </TechStack>
             <AiApproach />
             <Hobbies>
-              { hobbies.map((hobby) => <SingleHobby text={hobby.text} name={hobby.name} key={hobby.name} />)}
+              { hobbies.map((hobby) => <SingleHobby text={t(hobby.text)} name={t(hobby.name)} key={hobby.name.it} />)}
             </Hobbies>
           </Aside>
           <Resume>
-            <ResumeSection title={"Esperienze"}>
+            <ResumeSection title={t({ it: "Esperienze", en: "Experience" })}>
               <Apping />
               <AppingTrainee />
               <Thrinakie />
               {/* <BoolTrainee /> */}
             </ResumeSection>
-            <ResumeSection title={"Formazione"}>
+            <ResumeSection title={t({ it: "Formazione", en: "Education" })}>
               <Boolean />
               <EducationDegree />
             </ResumeSection>
-            <ResumeSection title={"Contributi"}>
+            <ResumeSection title={t({ it: "Contributi", en: "Contributions" })}>
               <Contributes />
             </ResumeSection> 
           </Resume>
